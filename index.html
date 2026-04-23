@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalEd | World Education Statistics</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h2>GlobalEd</h2>
+        </div>
+        <ul class="nav-links">
+    <li class="active"><a href="index.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+    <li><a href="countries.html"><i class="fa-solid fa-globe"></i> Countries</a></li> <li><a href="reports.html"><i class="fa-solid fa-newspaper"></i> Reports</a></li>   
+</ul>
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff" alt="User">
+            <div class="user-info">
+                <h4>Admin</h4>
+                <p>Project Lead</p>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+        <header>
+            <h1>Overview</h1>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search country data...">
+            </div>
+            <button onclick="downloadPDF()" style="padding:10px 15px; background:#e74a3b; color:white; border:none; border-radius:5px; cursor:pointer;">
+    <i class="fa-solid fa-file-pdf"></i> Save Report
+</button>
+        </header>
+
+        <section class="stats-grid">
+            <div class="card">
+                <div class="card-info">
+                    <h3>Total Students</h3>
+                    <p>1.2 Billion</p>
+                </div>
+                <div class="card-icon bg-blue">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-info">
+                    <h3>Global Literacy</h3>
+                    <p>86.3%</p>
+                </div>
+                <div class="card-icon bg-green">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-info">
+                    <h3>Avg. Spending</h3>
+                    <p>4.5% of GDP</p>
+                </div>
+                <div class="card-icon bg-orange">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-info">
+                    <h3>Top Ranking</h3>
+                    <p>Finland</p>
+                </div>
+                <div class="card-icon bg-purple">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="charts-section">
+            <div class="chart-container">
+                <h3><i class="fa-solid fa-chart-column"></i> Literacy Rates by Country</h3>
+                <canvas id="literacyChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3><i class="fa-solid fa-chart-line"></i> Education Budget (% of GDP)</h3>
+                <canvas id="digitalChart"></canvas>
+            </div>
+        </section>
+
+        <section class="data-table-section">
+            <h3>Recent Country Reports</h3>
+            <div class="table-wrapper">
+                <table id="statsTable">
+                    <thead>
+                        <tr>
+                            <th>Country</th>
+                            <th>Literacy Rate</th>
+                            <th>Math Score (PISA)</th>
+                            <th>Digital Access</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <div id="countryModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2 id="modalTitle">Country Name</h2>
+        <div class="modal-body">
+            <p><strong>Literacy Rate:</strong> <span id="modalLiteracy"></span>%</p>
+            <p><strong>Education Budget:</strong> <span id="modalBudget"></span>% of GDP</p>
+            <p><strong>Digital Access:</strong> <span id="modalDigital"></span>%</p>
+            <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+            <div style="background:#eee; height:10px; border-radius:5px; margin-top:10px;">
+                <div id="modalBar" style="height:100%; background:#4e73df; width:0%; transition:1s;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
